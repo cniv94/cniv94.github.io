@@ -174,15 +174,24 @@ table.mx{width:100%;border-collapse:collapse;table-layout:fixed}
 .mx-u span{font-size:12.5px;line-height:1.2;color:var(--dim);hyphens:auto}
 .mx-u:hover span{color:var(--silk);text-decoration:underline}
 .mx-c{position:relative;background:linear-gradient(transparent calc(50% - 1.5px),rgba(212,139,69,.32) calc(50% - 1.5px),rgba(212,139,69,.32) calc(50% + 1.5px),transparent calc(50% + 1.5px))}
-.joint{display:inline-block;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff1d6,#f0b071 38%,#b8621f 75%);box-shadow:0 0 0 3px #082a20,0 0 0 5px var(--copper),0 0 12px rgba(240,176,113,.55);vertical-align:middle}
-.via{display:inline-block;width:10px;height:10px;border-radius:50%;background:#04140e;box-shadow:0 0 0 2px rgba(212,139,69,.3);vertical-align:middle}
+.led{display:inline-block;width:17px;height:17px;border-radius:50%;vertical-align:middle;background:radial-gradient(circle at 38% 34%,#3a4741,#141f1a 72%);box-shadow:0 0 0 2px #082a20,0 0 0 3.5px rgba(212,139,69,.5);transition:background .25s,box-shadow .25s}
+tr.live .mx-c.u .led{background:radial-gradient(circle at 38% 34%,#f2fff7,#7dffb0 40%,#2fae6b 82%);box-shadow:0 0 0 2px #082a20,0 0 0 3.5px var(--copper),0 0 14px rgba(125,255,176,.8)}
+tr.live .mx-c{background:linear-gradient(transparent calc(50% - 1.5px),rgba(240,176,113,.62) calc(50% - 1.5px),rgba(240,176,113,.62) calc(50% + 1.5px),transparent calc(50% + 1.5px))}
+.fl{display:flex;align-items:center;gap:12px}
+.sw{flex:none;position:relative;width:42px;height:24px;border-radius:12px;padding:0;background:#06201a;border:1px solid rgba(243,240,230,.3);transition:background .2s,border-color .2s}
+.sw::after{content:"";position:absolute;inset:-11px -4px}
+.sw i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#8b938f;transition:left .2s,background .2s,box-shadow .2s}
+.sw[aria-checked=true]{background:#123a2c;border-color:var(--phos)}
+.sw[aria-checked=true] i{left:21px;background:var(--phos);box-shadow:0 0 8px var(--phos)}
 .mx tbody tr:hover th,.mx tbody tr:hover td{background-color:rgba(125,255,176,.04)}
 .mxkey{display:none;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13px;color:var(--dim)}
 .mxkey b{font-family:"JetBrains Mono",monospace;color:var(--copper2)}
 .mxlegend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--dim);align-items:center}
 .mxlegend span{display:inline-flex;align-items:center;gap:8px}
-.mxlegend .joint{width:14px;height:14px}
-@media(max-width:760px){.mx col.cf{width:52%}.mx col.cp{width:12%}.mx col.ct{width:0}.mx .mx-t{display:none}.mx .mx-f small{display:block}.mx-u span{display:none!important}.mxkey{display:flex}.mx .mx-f{width:auto;font-size:14.5px}.mx th,.mx td{padding:10px 4px}.mxw{padding:6px 8px 10px}.joint{width:16px;height:16px}}
+.mxbtn{margin-inline-start:auto;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid rgba(212,139,69,.5);background:none;color:var(--silk);font:500 13px "JetBrains Mono",monospace}
+.mxbtn:hover{border-color:var(--copper2)}
+.mxlegend .led{width:13px;height:13px}
+@media(max-width:760px){.mx col.cf{width:52%}.mx col.cp{width:12%}.mx col.ct{width:0}.mx .mx-t{display:none}.mx .mx-f small{display:block}.mx-u span{display:none!important}.mxkey{display:flex}.mx .mx-f{width:auto;font-size:14.5px}.mx th,.mx td{padding:10px 4px}.mxw{padding:6px 8px 10px}.led{width:15px;height:15px}.fl{gap:9px}.sw{width:38px;height:22px}.sw i{width:14px;height:14px}.sw[aria-checked=true] i{left:19px}}
 /* cv */
 .cv{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
 .tl{list-style:none;margin:0;padding:0;border-inline-start:3px solid var(--copper)}
@@ -349,10 +358,10 @@ footer{position:relative;z-index:2;background:var(--deep);border-top:1px solid r
  <div class="wrap">
   <span class="ref">R1–R6</span>
   <h2>Skills</h2>
-  <p class="lead">Which skills I used in which project. A solder joint marks each match; tap a project code to open its datasheet.</p>
+  <p class="lead">Which skills I used in which project. Flip a skill's switch to light the LEDs of the projects where I used it; tap a project code to open its datasheet.</p>
   <div class="mxw"><table class="mx" id="mx"></table></div>
   <div class="mxkey" id="mxkey"></div>
-  <div class="mxlegend"><span><i class="joint" aria-hidden="true"></i>Used in the project</span><span><i class="via" aria-hidden="true"></i>Not used</span></div>
+  <div class="mxlegend"><span><i class="led" aria-hidden="true" style="background:radial-gradient(circle at 38% 34%,#f2fff7,#7dffb0 40%,#2fae6b 82%)"></i>Lit: used in the project</span><span><i class="led" aria-hidden="true"></i>Dark: not used</span><button type="button" class="mxbtn" id="mxall">All switches on</button></div>
  </div>
 </section>
 
@@ -747,13 +756,19 @@ const projShort = ['DC-DC converter', 'Catan board', 'Microgrid EMS', 'RTL UART'
 $('#mx').innerHTML = '<colgroup><col class="cf">' + projects.map(() => '<col class="cp">').join('') + '<col class="ct"></colgroup><thead><tr><th scope="col" class="mx-f">Field</th>' +
   projects.map((p, j) => '<th scope="col" class="mx-p"><button type="button" class="mx-u" data-open="' + j + '" title="Open the ' + projShort[j] + ' datasheet"><b>' + p.pn + '</b><span>' + projShort[j] + '</span></button></th>').join('') +
   '<th scope="col" class="mx-t">Tools</th></tr></thead><tbody>' +
-  skills.map(s => '<tr><th scope="row" class="mx-f">' + s.en + '<small>' + s.t + '</small></th>' +
+  skills.map((s, i) => '<tr data-r="' + i + '"><th scope="row" class="mx-f"><div class="fl"><button type="button" class="sw" role="switch" aria-checked="false" aria-label="Light the projects that use ' + s.en + '"><i></i></button><span>' + s.en + '<small>' + s.t + '</small></span></div></th>' +
     projects.map((p, j) => s.p.includes(j)
-      ? '<td class="mx-c on"><span class="joint" role="img" aria-label="Used in ' + p.pn + '"></span></td>'
-      : '<td class="mx-c"><span class="via" aria-hidden="true"></span></td>').join('') +
+      ? '<td class="mx-c u"><span class="led" role="img" aria-label="' + s.en + ': used in ' + p.pn + '"></span></td>'
+      : '<td class="mx-c"><span class="led" aria-hidden="true"></span></td>').join('') +
     '<td class="mx-t">' + s.t + '</td></tr>').join('') + '</tbody>';
 $('#mxkey').innerHTML = projects.map((p, j) => '<span><b>' + p.pn + '</b> ' + projShort[j] + '</span>').join('');
-$('#mx').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (!b) return; openI = +b.dataset.open; const d = placePanel(true); if (d) d.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); });
+const setRow = (tr, v) => { tr.classList.toggle('live', v); tr.querySelector('.sw').setAttribute('aria-checked', v); };
+const rows = () => [...$('#mx').querySelectorAll('tbody tr')];
+$('#mxall').addEventListener('click', () => { const any = rows().some(r => !r.classList.contains('live')); rows().forEach(r => setRow(r, any)); $('#mxall').textContent = any ? 'All switches off' : 'All switches on'; });
+let mxDemo = false;
+function mxSweep() { if (mxDemo) return; mxDemo = true; rows().forEach((r, k) => reduce ? setRow(r, true) : setTimeout(() => setRow(r, true), 350 + k * 220)); $('#mxall').textContent = 'All switches off'; }
+if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { mxSweep(); io.disconnect(); } }, { threshold: .4 }); io.observe($('#mx')); } else mxSweep();
+$('#mx').addEventListener('click', e => { const sw = e.target.closest('.sw'); if (sw) { const tr = sw.closest('tr'); mxDemo = true; setRow(tr, !tr.classList.contains('live')); return; } const b = e.target.closest('[data-open]'); if (!b) return; openI = +b.dataset.open; const d = placePanel(true); if (d) d.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); });
 
 /* ---------- microgrid ---------- */
 const gc = $('#grid'), gx = gc.getContext('2d');
