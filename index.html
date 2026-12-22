@@ -241,7 +241,7 @@ footer{position:relative;z-index:2;background:var(--deep);border-top:1px solid r
   <a href="#u1">U1 Projects</a>
   <a href="#bt1">BT1 EMS</a>
   <a href="#r1">R1 Skills</a>
-  <a href="#tp1">TP1 CV</a>
+  <a href="#tp1">TP1 Education</a>
   <a href="#j1">J1 Contact</a>
  </nav>
 </header>
@@ -348,7 +348,7 @@ footer{position:relative;z-index:2;background:var(--deep);border-top:1px solid r
 <section class="band" id="tp1" data-node>
  <div class="wrap">
   <span class="ref">TP1</span>
-  <h2>CV</h2>
+  <h2>Education</h2>
   <div class="cv">
     <ol class="tl">
     <li><b>B.Sc. Electrical &amp; Computer Engineering</b><span>Ben-Gurion University · 2021–2026</span></li>
@@ -374,7 +374,6 @@ footer{position:relative;z-index:2;background:var(--deep);border-top:1px solid r
     <div class="links">
      <div><b>Email</b><a href="mailto:mcnivc@gmail.com">mcnivc@gmail.com</a></div>
      <div><b>LinkedIn</b><a href="https://www.linkedin.com/in/nivcoh" target="_blank" rel="noopener">linkedin.com/in/nivcoh</a></div>
-     <div><b>GitHub</b><a href="https://github.com/cniv94" target="_blank" rel="noopener">github.com/cniv94</a></div>
     </div>
    </div>
    <div>
@@ -877,15 +876,15 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 function print(text, cls) { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = text; out.appendChild(d); out.scrollTop = out.scrollHeight; }
 function blink(id) { const el = $(id); el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 180); }
 const cmds = {
-  help: () => ['Commands: about, projects, ems, skills, cv, email, linkedin, github, ohm, clear'],
+  help: () => ['Commands: about, projects, ems, skills, education, email, linkedin, ohm, clear'],
   about: () => ['Niv Cohen, electrical engineer — hardware & PCB, power electronics, embedded systems. Looking for a first role in hardware and chips, Haifa to Tel Aviv.'],
   projects: () => { location.hash = 'u1'; return ['Jumping to projects…']; },
   ems: () => { location.hash = 'bt1'; return ['Jumping to the simulator…']; },
   skills: () => { location.hash = 'r1'; return ['Jumping to skills…']; },
-  cv: () => { location.hash = 'tp1'; return ['Jumping to the CV…']; },
+  education: () => { location.hash = 'tp1'; return ['Jumping to education…']; },
+  cv: () => { location.hash = 'tp1'; return ['Jumping to education…']; },
   email: () => ['mcnivc@gmail.com'],
   linkedin: () => { open('https://www.linkedin.com/in/nivcoh', '_blank', 'noopener'); return ['Opening linkedin.com/in/nivcoh…']; },
-  github: () => { open('https://github.com/cniv94', '_blank', 'noopener'); return ['Opening github.com/cniv94…']; },
   ohm: () => ['V = I × R. The calculator is at the bottom of the page.'],
   sudo: () => ['Permission denied. Try asking nicely.'],
   clear: () => { out.textContent = ''; return null; }
@@ -901,7 +900,7 @@ function run(c) {
   }, reduce ? 0 : 160);
 }
 $('#tform').addEventListener('submit', e => { e.preventDefault(); run($('#cmd').value); $('#cmd').value = ''; });
-$('#cchips').innerHTML = ['help', 'about', 'projects', 'email', 'linkedin', 'github'].map(c => '<button type="button" data-c="' + c + '">' + c + '</button>').join('');
+$('#cchips').innerHTML = ['help', 'about', 'projects', 'email', 'linkedin'].map(c => '<button type="button" data-c="' + c + '">' + c + '</button>').join('');
 $('#cchips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) run(b.dataset.c); });
 print('BOOT OK · UART @ 115200 baud');
 print('Type help to begin.', 'w');
