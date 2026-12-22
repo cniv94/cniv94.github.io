@@ -119,12 +119,12 @@ html.on .nosig{display:none}
 .board{position:relative}
 .pcell{display:flex;flex-direction:column}
 .pcell .chip{flex:1 1 auto}
-.rnet{position:relative;list-style:none;margin:16px 0 0;padding:0 0 0 18px;min-height:120px}
-.rnet::before{content:"";position:absolute;left:17px;top:-16px;width:3px;height:calc(var(--n) * 30px + 1px);background:rgba(212,139,69,.7);border-radius:2px}
-.rr{display:flex;align-items:center;gap:8px;height:30px}
-.rr .res{flex:none;width:56px;height:16px}
-.rr b{font:700 12px "JetBrains Mono",monospace;color:var(--copper2);min-width:20px}
-.rr span{font-size:14px;color:var(--silk);line-height:1.2}
+.rnet{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,72px);align-items:start;min-height:150px}
+.rr{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 3px}
+.rr::before{content:"";position:absolute;left:calc(50% - 1px);top:-16px;width:2px;height:16px;background:var(--copper)}
+.rr .res{flex:none;width:16px;height:56px}
+.rr b{font:700 12px "JetBrains Mono",monospace;color:var(--copper2);margin-top:6px}
+.rr span{font-size:12.5px;color:var(--silk);line-height:1.25;hyphens:manual}
 @media(max-width:640px){.rnet{min-height:0}}
 .chip[aria-expanded=true]{transform:translateY(-4px);box-shadow:0 14px 26px rgba(0,0,0,.5),0 0 0 2px var(--copper)}
 .chip[aria-expanded=true] .dot{background:var(--led);box-shadow:0 0 8px var(--led)}
@@ -686,9 +686,9 @@ const emsEvidence = `<div class="evidence"><div class="resultgrid"><div class="r
 <p class="ems-note" id="ems-trade">No unserved energy; 1.53 MWh of PV was curtailed to protect genset operating limits.</p></div>
 <p style="margin:14px 0 0;color:#4a5a52">In this scenario, the EMS saves about 2% fuel. The next engineering step is to preserve that saving while eliminating the battery scenario’s unserved energy.</p></div>`;
 const resBands = [['#8b4513','#000','#e53935'],['#e53935','#e53935','#ff8f00'],['#ff8f00','#fdd835','#8b4513'],['#fdd835','#7e57c2','#e53935'],['#43a047','#1e88e5','#8b4513'],['#1e88e5','#9e9e9e','#ff8f00']];
-function resSvg(k) { const b = resBands[k % resBands.length]; return '<svg class="res" viewBox="0 0 56 16" aria-hidden="true"><path d="M0 8h56" stroke="#cfcfcf" stroke-width="2"/><rect x="12" y="2" width="32" height="12" rx="5" fill="#d9c49a" stroke="#a88b5a" stroke-width=".8"/><rect x="17" y="2" width="3" height="12" fill="' + b[0] + '"/><rect x="23" y="2" width="3" height="12" fill="' + b[1] + '"/><rect x="29" y="2" width="3" height="12" fill="' + b[2] + '"/><rect x="37" y="2" width="3" height="12" fill="#c9a227"/></svg>'; }
+function resSvg(k) { const b = resBands[k % resBands.length]; return '<svg class="res" viewBox="0 0 16 56" aria-hidden="true"><path d="M8 0v56" stroke="#cfcfcf" stroke-width="2"/><rect x="2" y="12" width="12" height="32" rx="5" fill="#d9c49a" stroke="#a88b5a" stroke-width=".8"/><rect x="2" y="17" width="12" height="3" fill="' + b[0] + '"/><rect x="2" y="23" width="12" height="3" fill="' + b[1] + '"/><rect x="2" y="29" width="12" height="3" fill="' + b[2] + '"/><rect x="2" y="37" width="12" height="3" fill="#c9a227"/></svg>'; }
 function renderProjects() {
-  $('#board').innerHTML = projects.map((p, i) => { const t = p.en; const rs = skills.map((s, k) => [s, k]).filter(([s]) => s.p.includes(i)); return '<div class="pcell"><button class="chip" data-i="' + i + '" aria-expanded="false" aria-controls="ds-' + p.pn + '"><span class="dot"></span><span class="pn">' + p.pn + '</span><h3>' + t[0] + '</h3><p>' + t[1] + '</p><span class="tags">' + p.tags + '</span></button><ul class="rnet" style="--n:' + rs.length + '" aria-label="Skills used in ' + t[0] + '">' + rs.map(([s, k]) => '<li class="rr">' + resSvg(k) + '<b>R' + (k + 1) + '</b><span>' + s.en + '</span></li>').join('') + '</ul></div>'; }).join('');
+  $('#board').innerHTML = projects.map((p, i) => { const t = p.en; const rs = skills.map((s, k) => [s, k]).filter(([s]) => s.p.includes(i)); return '<div class="pcell"><button class="chip" data-i="' + i + '" aria-expanded="false" aria-controls="ds-' + p.pn + '"><span class="dot"></span><span class="pn">' + p.pn + '</span><h3>' + t[0] + '</h3><p>' + t[1] + '</p><span class="tags">' + p.tags + '</span></button><ul class="rnet" aria-label="Skills used in ' + t[0] + '">' + rs.map(([s, k]) => '<li class="rr">' + resSvg(k) + '<b>R' + (k + 1) + '</b><span>' + s.en + '</span></li>').join('') + '</ul></div>'; }).join('');
 }
 let openI = -1;
 function placePanel(anim) {
