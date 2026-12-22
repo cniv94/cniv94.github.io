@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="Niv Cohen · Electrical Engineer">
 <meta name="twitter:description" content="Hardware and PCB design, power electronics and embedded systems — project portfolio and engineering evidence.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230c3a2c'/%3E%3Cpath d='M14 46V18l18 28V18' fill='none' stroke='%23f0b071' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='46' r='5' fill='%237dffb0'/%3E%3C/svg%3E">
-<meta name="claude:search" content="Portfolio of Niv Cohen, electrical engineer (hardware &amp; PCB, power electronics, embedded systems), designed as a live printed circuit board. Projects: 300W DC-DC converter, smart Catan board, hybrid-microgrid EMS simulator, RTL UART in progress. Includes project datasheets, a skills map wired to the projects, a serial-monitor terminal with contact links and an Ohm's law calculator.">
+<meta name="claude:search" content="Portfolio of Niv Cohen, electrical engineer (hardware &amp; PCB, power electronics, embedded systems), designed as a live printed circuit board. Projects: 300W DC-DC converter, smart Catan board, hybrid-microgrid EMS simulator, RTL UART in progress. Includes project datasheets, a skills-to-projects connection matrix, a serial-monitor terminal with contact links and an Ohm's law calculator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
@@ -157,31 +157,32 @@ input[type=range]{width:100%;accent-color:var(--copper);min-height:32px}
 .meter.bad b{color:#ff8a6b}
 .meter span{font-size:13px;color:var(--dim)}
 
-/* skills: interconnect */
-.nets{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(64px,.8fr) minmax(0,1fr);background:#05150f;border:1px solid rgba(125,255,176,.25);border-radius:14px;padding:18px}
-#netsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-#netsvg .tr{fill:none;stroke:#6b4a2a;stroke-width:3;stroke-linejoin:round;transition:stroke .25s,opacity .25s;opacity:.55}
-#netsvg .tr.on{stroke:var(--copper2);opacity:1;filter:drop-shadow(0 0 4px rgba(240,176,113,.6))}
-#netsvg .flow{fill:none;stroke:#fff6cf;stroke-width:2;stroke-linecap:round;stroke-dasharray:2 14;opacity:0}
-#netsvg .flow.on{opacity:.9;animation:flow 1s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-16}}
-.ncol{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
-#nskills{grid-column:1}#nprojs{grid-column:3}
-.node{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid rgba(243,240,230,.18);background:#0a2a1f;text-align:start;font-size:15px;line-height:1.25;transition:border-color .25s,background .25s,opacity .25s}
-#nskills .node{justify-content:space-between}
-.node .pin{width:13px;height:13px;border-radius:50%;background:#082a20;border:3px solid var(--copper);flex:none;transition:background .25s,box-shadow .25s}
-.node.on{border-color:var(--copper);background:#123a2c}
-.node.on .pin{background:var(--copper2);box-shadow:0 0 8px var(--copper2)}
-.node.dim{opacity:.5}
-.node .mono{color:var(--copper2);font-size:13px}
-.tools{margin-top:16px;min-height:96px;font-size:16px}
-.tools>b{color:var(--copper2)}
-.tools .lvl{display:inline-block;margin-inline-start:8px;font-size:13px;color:var(--dim);border:1px solid rgba(243,240,230,.25);border-radius:20px;padding:1px 9px}
-.tl2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;color:var(--silk)}
-.tl2>span{font:500 12px "JetBrains Mono",monospace;color:var(--dim);min-width:64px}
-.plink{background:none;border:1px solid rgba(212,139,69,.5);border-radius:8px;padding:6px 10px;min-height:36px;font-size:14px;color:var(--silk)}
-.plink:hover{border-color:var(--copper2)}
-.plink .mono{color:var(--copper2)}
+/* skills: connection matrix */
+.mxw{background:#05150f;border:1px solid rgba(125,255,176,.25);border-radius:14px;padding:8px 14px 14px;overflow-x:auto}
+table.mx{width:100%;border-collapse:collapse;table-layout:fixed}
+.mx col.cf{width:28%}.mx col.cp{width:10%}.mx col.ct{width:32%}
+.mx th,.mx td{padding:12px 8px;text-align:center;vertical-align:middle}
+.mx thead th{border-bottom:2px solid rgba(212,139,69,.55)}
+.mx tbody tr+tr th,.mx tbody tr+tr td{border-top:1px solid rgba(212,139,69,.18)}
+.mx .mx-f{text-align:start;font-weight:600;font-size:16px;color:var(--silk)}
+.mx thead .mx-f,.mx thead .mx-t{font:500 12px "JetBrains Mono",monospace;color:var(--dim);font-weight:500}
+.mx .mx-f small{display:none;margin-top:3px;font:400 12.5px/1.35 Heebo,sans-serif;color:var(--dim)}
+.mx .mx-t{text-align:start;font-size:14px;color:var(--dim)}
+.mx-u{background:none;border:0;padding:4px 0;min-height:44px;display:block;width:100%;text-align:center;color:var(--silk)}
+.mx-u b,.mx-u span{display:block}
+.mx-u b{font:700 14px "JetBrains Mono",monospace;color:var(--copper2)}
+.mx-u span{font-size:12.5px;line-height:1.2;color:var(--dim);hyphens:auto}
+.mx-u:hover span{color:var(--silk);text-decoration:underline}
+.mx-c{position:relative;background:linear-gradient(transparent calc(50% - 1.5px),rgba(212,139,69,.32) calc(50% - 1.5px),rgba(212,139,69,.32) calc(50% + 1.5px),transparent calc(50% + 1.5px))}
+.joint{display:inline-block;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff1d6,#f0b071 38%,#b8621f 75%);box-shadow:0 0 0 3px #082a20,0 0 0 5px var(--copper),0 0 12px rgba(240,176,113,.55);vertical-align:middle}
+.via{display:inline-block;width:10px;height:10px;border-radius:50%;background:#04140e;box-shadow:0 0 0 2px rgba(212,139,69,.3);vertical-align:middle}
+.mx tbody tr:hover th,.mx tbody tr:hover td{background-color:rgba(125,255,176,.04)}
+.mxkey{display:none;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13px;color:var(--dim)}
+.mxkey b{font-family:"JetBrains Mono",monospace;color:var(--copper2)}
+.mxlegend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--dim);align-items:center}
+.mxlegend span{display:inline-flex;align-items:center;gap:8px}
+.mxlegend .joint{width:14px;height:14px}
+@media(max-width:760px){.mx col.cf{width:52%}.mx col.cp{width:12%}.mx col.ct{width:0}.mx .mx-t{display:none}.mx .mx-f small{display:block}.mx-u span{display:none!important}.mxkey{display:flex}.mx .mx-f{width:auto;font-size:14.5px}.mx th,.mx td{padding:10px 4px}.mxw{padding:6px 8px 10px}.joint{width:16px;height:16px}}
 /* cv */
 .cv{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
 .tl{list-style:none;margin:0;padding:0;border-inline-start:3px solid var(--copper)}
@@ -227,7 +228,7 @@ footer{position:relative;z-index:2;background:var(--deep);border-top:1px solid r
 .band.lit .ref{background:var(--copper);color:#1a0d02}
 
 @media(max-width:860px){.hero,.ems,.cv,.contact{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}nav{display:none}}
-@media(max-width:600px){.band{padding-inline:max(5vw,30px) 16px}#trace{inset-inline-start:2px}.nets{grid-template-columns:minmax(0,1.2fr) 40px minmax(0,1fr);padding:12px 10px}.node{font-size:13px;padding:7px 8px;gap:7px}.node .pin{width:11px;height:11px;border-width:2.5px}.simctl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.band{padding-inline:max(5vw,30px) 16px}#trace{inset-inline-start:2px}.simctl{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
 /* DC-DC evidence preview */
@@ -348,13 +349,10 @@ footer{position:relative;z-index:2;background:var(--deep);border-top:1px solid r
  <div class="wrap">
   <span class="ref">R1–R6</span>
   <h2>Skills</h2>
-  <p class="lead">Each skill is wired to the projects where I used it. Pick a skill or a project to light up its connections.</p>
-  <div class="nets" id="nets">
-   <svg id="netsvg" aria-hidden="true"></svg>
-   <div class="ncol" id="nskills" role="group" aria-label="Skills"></div>
-   <div class="ncol" id="nprojs" role="group" aria-label="Projects"></div>
-  </div>
-  <div class="tools" id="tools" aria-live="polite"></div>
+  <p class="lead">Which skills I used in which project. A solder joint marks each match; tap a project code to open its datasheet.</p>
+  <div class="mxw"><table class="mx" id="mx"></table></div>
+  <div class="mxkey" id="mxkey"></div>
+  <div class="mxlegend"><span><i class="joint" aria-hidden="true"></i>Used in the project</span><span><i class="via" aria-hidden="true"></i>Not used</span></div>
  </div>
 </section>
 
@@ -736,59 +734,26 @@ $('#board').addEventListener('keydown', e => { if (e.key === 'Escape' && openI >
 let boardW = 0;
 addEventListener('resize', () => { const w = $('#board').clientWidth; if (w !== boardW) { boardW = w; if (openI >= 0) placePanel(); } });
 
-/* ---------- skills: each field wired to the projects where it was used ---------- */
+/* ---------- skills: connection matrix (fields × projects) ---------- */
 const skills = [
-  { en: 'Hardware & PCB design', note: 'Core focus', t: 'KiCad · Schematics · Component selection', p: [0, 1] },
-  { en: 'Power electronics', note: 'Core focus', t: 'DC-DC converters · Power-stage design', p: [0, 1] },
-  { en: 'Embedded systems', note: 'Working knowledge', t: 'ESP32 · DSP control · Sensors · Board bring-up', p: [0, 1] },
-  { en: 'Software & data', note: 'Working knowledge', t: 'Python · MATLAB', p: [2] },
-  { en: 'Lab & validation', note: 'Core focus', t: 'Oscilloscope · Bring-up · Simulation vs. measurement', p: [0] },
-  { en: 'Digital design', note: 'Learning now', t: 'Verilog · RTL-to-GDS flow', p: [3] }
+  { en: 'Hardware & PCB design', t: 'KiCad · Schematics · Component selection', p: [0, 1] },
+  { en: 'Power electronics', t: 'DC-DC converters · Power-stage design', p: [0, 1] },
+  { en: 'Embedded systems', t: 'ESP32 · DSP control · Sensors · Board bring-up', p: [0, 1] },
+  { en: 'Software & data', t: 'Python · MATLAB', p: [2] },
+  { en: 'Lab & validation', t: 'Oscilloscope · Bring-up · Simulation vs. measurement', p: [0] },
+  { en: 'Digital design', t: 'Verilog · RTL-to-GDS flow (learning now)', p: [3] }
 ];
-const projShort = ['Solar-to-H₂ DC-DC', 'Smart Catan board', 'Hybrid microgrid EMS', 'RTL UART'];
-let sel = { k: 's', i: 0 }, hov = null;
-const netsEl = $('#nets'), netSvg = $('#netsvg');
-$('#nskills').innerHTML = skills.map((s, i) => '<button class="node" type="button" data-k="s" data-i="' + i + '"><span class="nl">' + s.en + '</span><span class="pin"></span></button>').join('');
-$('#nprojs').innerHTML = projects.map((p, i) => '<button class="node" type="button" data-k="p" data-i="' + i + '"><span class="pin"></span><span class="nl"><b class="mono">' + p.pn + '</b> ' + projShort[i] + '</span></button>').join('');
-function drawNets() {
-  const box = netsEl.getBoundingClientRect(); if (!box.width) return;
-  const pin = el => { const r = el.querySelector('.pin').getBoundingClientRect(); return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top]; };
-  const sp = [...$('#nskills').children].map(pin), pp = [...$('#nprojs').children].map(pin);
-  netSvg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
-  let base = '', lit = '';
-  skills.forEach((s, i) => s.p.forEach(j => {
-    const [x1, y1] = sp[i], [x2, y2] = pp[j], gap = x2 - x1;
-    const xm = x1 + gap * (0.22 + 0.56 * i / Math.max(1, skills.length - 1)), dy = y2 - y1, r = Math.min(10, Math.abs(dy) / 2, gap * 0.1), sg = Math.sign(dy);
-    const d = Math.abs(dy) < 1 ? 'M' + x1 + ' ' + y1 + 'H' + x2
-      : 'M' + x1 + ' ' + y1 + 'H' + (xm - r) + 'L' + xm + ' ' + (y1 + sg * r) + 'V' + (y2 - sg * r) + 'L' + (xm + r) + ' ' + y2 + 'H' + x2;
-    base += '<path class="tr" data-s="' + i + '" data-p="' + j + '" d="' + d + '"/>';
-    lit += '<path class="flow" data-s="' + i + '" data-p="' + j + '" d="' + d + '"/>';
-  }));
-  netSvg.innerHTML = base + lit;
-  lightNets();
-}
-function lightNets() {
-  const a = hov || sel;
-  const on = (si, pj) => a.k === 's' ? si === a.i : pj === a.i;
-  netSvg.querySelectorAll('path').forEach(p => p.classList.toggle('on', on(+p.dataset.s, +p.dataset.p)));
-  const sOn = new Set(), pOn = new Set();
-  skills.forEach((s, i) => s.p.forEach(j => { if (on(i, j)) { sOn.add(i); pOn.add(j); } }));
-  netsEl.querySelectorAll('.node').forEach(n => {
-    const i = +n.dataset.i, isOn = n.dataset.k === 's' ? sOn.has(i) : pOn.has(i);
-    n.classList.toggle('on', isOn); n.classList.toggle('dim', !isOn);
-    n.setAttribute('aria-pressed', n.dataset.k === sel.k && i === sel.i);
-  });
-  const open = j => '<button type="button" class="plink" data-open="' + j + '"><b class="mono">' + projects[j].pn + '</b> ' + projects[j].en[0] + '</button>';
-  if (a.k === 's') { const s = skills[a.i]; $('#tools').innerHTML = '<b>' + s.en + '</b> <span class="lvl">' + s.note + '</span><div class="tl2"><span>Tools</span>' + s.t + '</div><div class="tl2"><span>Used in</span>' + s.p.map(open).join('') + '</div>'; }
-  else { const used = skills.filter(s => s.p.includes(a.i)).map(s => s.en); $('#tools').innerHTML = '<b>' + projects[a.i].pn + ' · ' + projects[a.i].en[0] + '</b><div class="tl2"><span>Skills</span>' + used.join(' · ') + '</div><div class="tl2"><span>Details</span>' + open(a.i) + '</div>'; }
-}
-netsEl.addEventListener('click', e => { const n = e.target.closest('.node'); if (!n) return; sel = { k: n.dataset.k, i: +n.dataset.i }; hov = null; lightNets(); });
-netsEl.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const n = e.target.closest('.node'); hov = n ? { k: n.dataset.k, i: +n.dataset.i } : null; lightNets(); });
-netsEl.addEventListener('pointerleave', () => { if (hov) { hov = null; lightNets(); } });
-netsEl.addEventListener('focusin', e => { const n = e.target.closest('.node'); if (n) { sel = { k: n.dataset.k, i: +n.dataset.i }; lightNets(); } });
-$('#tools').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (!b) return; openI = +b.dataset.open; const d = placePanel(true); if (d) d.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); });
-const roNets = new ResizeObserver(drawNets); roNets.observe(netsEl);
-drawNets();
+const projShort = ['DC-DC converter', 'Catan board', 'Microgrid EMS', 'RTL UART'];
+$('#mx').innerHTML = '<colgroup><col class="cf">' + projects.map(() => '<col class="cp">').join('') + '<col class="ct"></colgroup><thead><tr><th scope="col" class="mx-f">Field</th>' +
+  projects.map((p, j) => '<th scope="col" class="mx-p"><button type="button" class="mx-u" data-open="' + j + '" title="Open the ' + projShort[j] + ' datasheet"><b>' + p.pn + '</b><span>' + projShort[j] + '</span></button></th>').join('') +
+  '<th scope="col" class="mx-t">Tools</th></tr></thead><tbody>' +
+  skills.map(s => '<tr><th scope="row" class="mx-f">' + s.en + '<small>' + s.t + '</small></th>' +
+    projects.map((p, j) => s.p.includes(j)
+      ? '<td class="mx-c on"><span class="joint" role="img" aria-label="Used in ' + p.pn + '"></span></td>'
+      : '<td class="mx-c"><span class="via" aria-hidden="true"></span></td>').join('') +
+    '<td class="mx-t">' + s.t + '</td></tr>').join('') + '</tbody>';
+$('#mxkey').innerHTML = projects.map((p, j) => '<span><b>' + p.pn + '</b> ' + projShort[j] + '</span>').join('');
+$('#mx').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (!b) return; openI = +b.dataset.open; const d = placePanel(true); if (d) d.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); });
 
 /* ---------- microgrid ---------- */
 const gc = $('#grid'), gx = gc.getContext('2d');
