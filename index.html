@@ -166,32 +166,6 @@ input[type=range]{width:100%;accent-color:var(--copper);min-height:32px}
 .meter.bad b{color:#ff8a6b}
 .meter span{font-size:13px;color:var(--dim)}
 
-/* skills: connection matrix */
-.mxw{background:#05150f;border:1px solid rgba(125,255,176,.25);border-radius:14px;padding:8px 14px 14px;overflow-x:auto}
-table.mx{width:100%;border-collapse:collapse;table-layout:fixed}
-.mx col.cf{width:28%}.mx col.cp{width:10%}.mx col.ct{width:32%}
-.mx th,.mx td{padding:12px 8px;text-align:center;vertical-align:middle}
-.mx thead th{border-bottom:2px solid rgba(212,139,69,.55)}
-.mx tbody tr+tr th,.mx tbody tr+tr td{border-top:1px solid rgba(212,139,69,.18)}
-.mx .mx-f{text-align:start;font-weight:600;font-size:16px;color:var(--silk)}
-.mx thead .mx-f,.mx thead .mx-t{font:500 12px "JetBrains Mono",monospace;color:var(--dim);font-weight:500}
-.mx .mx-f small{display:none;margin-top:3px;font:400 12.5px/1.35 Heebo,sans-serif;color:var(--dim)}
-.mx .mx-t{text-align:start;font-size:14px;color:var(--dim)}
-.mx-u{background:none;border:0;padding:4px 0;min-height:44px;display:block;width:100%;text-align:center;color:var(--silk)}
-.mx-u b,.mx-u span{display:block}
-.mx-u b{font:700 14px "JetBrains Mono",monospace;color:var(--copper2)}
-.mx-u span{font-size:12.5px;line-height:1.2;color:var(--dim);hyphens:auto}
-.mx-u:hover span{color:var(--silk);text-decoration:underline}
-.mx-c{position:relative;background:linear-gradient(transparent calc(50% - 1.5px),rgba(212,139,69,.32) calc(50% - 1.5px),rgba(212,139,69,.32) calc(50% + 1.5px),transparent calc(50% + 1.5px))}
-.joint{display:inline-block;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff1d6,#f0b071 38%,#b8621f 75%);box-shadow:0 0 0 3px #082a20,0 0 0 5px var(--copper),0 0 12px rgba(240,176,113,.55);vertical-align:middle}
-.via{display:inline-block;width:10px;height:10px;border-radius:50%;background:#04140e;box-shadow:0 0 0 2px rgba(212,139,69,.3);vertical-align:middle}
-.mx tbody tr:hover th,.mx tbody tr:hover td{background-color:rgba(125,255,176,.04)}
-.mxkey{display:none;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13px;color:var(--dim)}
-.mxkey b{font-family:"JetBrains Mono",monospace;color:var(--copper2)}
-.mxlegend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--dim);align-items:center}
-.mxlegend span{display:inline-flex;align-items:center;gap:8px}
-.mxlegend .joint{width:14px;height:14px}
-@media(max-width:760px){.mx col.cf{width:52%}.mx col.cp{width:12%}.mx col.ct{width:0}.mx .mx-t{display:none}.mx .mx-f small{display:block}.mx-u span{display:none!important}.mxkey{display:flex}.mx .mx-f{width:auto;font-size:14.5px}.mx th,.mx td{padding:10px 4px}.mxw{padding:6px 8px 10px}.joint{width:16px;height:16px}}
 /* cv */
 
 .tl{list-style:none;margin:0;padding:0;border-inline-start:3px solid var(--copper)}
@@ -255,7 +229,6 @@ footer{position:relative;z-index:2;background:var(--deep);border-top:1px solid r
   <a href="#u0">U0 About</a>
   <a href="#u1">U1 Projects</a>
   <a href="#bt1">BT1 EMS</a>
-  <a href="#r1">R1 Skills</a>
   <a href="#tp1">TP1 Education</a>
   <a href="#j1">J1 Contact</a>
  </nav>
@@ -344,17 +317,6 @@ footer{position:relative;z-index:2;background:var(--deep);border-top:1px solid r
     <p class="sample">Interactive model showing instantaneous power flows.</p>
    </div>
   </div>
- </div>
-</section>
-
-<section class="band" id="r1" data-node>
- <div class="wrap">
-  <span class="ref">R1–R6</span>
-  <h2>Skills</h2>
-  <p class="lead">Which skills I used in which project. A solder joint marks each match; tap a project code to open its datasheet.</p>
-  <div class="mxw"><table class="mx" id="mx"></table></div>
-  <div class="mxkey" id="mxkey"></div>
-  <div class="mxlegend"><span><i class="joint" aria-hidden="true"></i>Used in the project</span><span><i class="via" aria-hidden="true"></i>Not used</span></div>
  </div>
 </section>
 
@@ -720,27 +682,6 @@ $('#board').addEventListener('click', e => {
 $('#board').addEventListener('keydown', e => { if (e.key === 'Escape' && openI >= 0) closePanel(); });
 let boardW = 0;
 addEventListener('resize', () => { const w = $('#board').clientWidth; if (w !== boardW) { boardW = w; if (openI >= 0) placePanel(); } });
-
-/* ---------- skills: connection matrix (fields × projects) ---------- */
-const skills = [
-  { en: 'Hardware & PCB design', t: 'KiCad · Schematics · Component selection', p: [0, 1] },
-  { en: 'Power electronics', t: 'DC-DC converters · Power-stage design', p: [0, 1] },
-  { en: 'Embedded systems', t: 'ESP32 · DSP control · Sensors · Board bring-up', p: [0, 1] },
-  { en: 'Software & data', t: 'Python · MATLAB', p: [2] },
-  { en: 'Lab & validation', t: 'Oscilloscope · Bring-up · Simulation vs. measurement', p: [0] },
-  { en: 'Digital design', t: 'Verilog · RTL-to-GDS flow (learning now)', p: [3] }
-];
-const projShort = ['DC-DC converter', 'Catan board', 'Microgrid EMS', 'RTL UART'];
-$('#mx').innerHTML = '<colgroup><col class="cf">' + projects.map(() => '<col class="cp">').join('') + '<col class="ct"></colgroup><thead><tr><th scope="col" class="mx-f">Field</th>' +
-  projects.map((p, j) => '<th scope="col" class="mx-p"><button type="button" class="mx-u" data-open="' + j + '" title="Open the ' + projShort[j] + ' datasheet"><b>' + p.pn + '</b><span>' + projShort[j] + '</span></button></th>').join('') +
-  '<th scope="col" class="mx-t">Tools</th></tr></thead><tbody>' +
-  skills.map(s => '<tr><th scope="row" class="mx-f">' + s.en + '<small>' + s.t + '</small></th>' +
-    projects.map((p, j) => s.p.includes(j)
-      ? '<td class="mx-c on"><span class="joint" role="img" aria-label="Used in ' + p.pn + '"></span></td>'
-      : '<td class="mx-c"><span class="via" aria-hidden="true"></span></td>').join('') +
-    '<td class="mx-t">' + s.t + '</td></tr>').join('') + '</tbody>';
-$('#mxkey').innerHTML = projects.map((p, j) => '<span><b>' + p.pn + '</b> ' + projShort[j] + '</span>').join('');
-$('#mx').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (!b) return; openI = +b.dataset.open; const d = placePanel(true); if (d) d.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); });
 
 /* ---------- microgrid ---------- */
 const gc = $('#grid'), gx = gc.getContext('2d');
