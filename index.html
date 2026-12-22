@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="Niv Cohen · Electrical Engineer">
 <meta name="twitter:description" content="Hardware and PCB design, power electronics and embedded systems — project portfolio and engineering evidence.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230c3a2c'/%3E%3Cpath d='M14 46V18l18 28V18' fill='none' stroke='%23f0b071' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='46' r='5' fill='%237dffb0'/%3E%3C/svg%3E">
-<meta name="claude:search" content="Portfolio of Niv Cohen, electrical engineer (hardware &amp; PCB, power electronics, embedded systems), designed as a live printed circuit board. Projects: 300W DC-DC converter, smart Catan board, hybrid-microgrid EMS simulator, RTL UART in progress. Includes project datasheets, a skills-to-projects connection matrix, a serial-monitor terminal with contact links and an Ohm's law calculator.">
+<meta name="claude:search" content="Portfolio of Niv Cohen, electrical engineer (hardware &amp; PCB, power electronics, embedded systems), designed as a live printed circuit board. Projects: 300W DC-DC converter, smart Catan board, hybrid-microgrid EMS simulator, RTL UART in progress. Includes project datasheets, a skills-to-projects connection matrix and contact links.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
@@ -196,38 +196,22 @@ table.mx{width:100%;border-collapse:collapse;table-layout:fixed}
 .tp .probe{width:18px;height:18px;border-radius:50%;background:var(--led);box-shadow:0 0 0 4px rgba(255,68,51,.25)}
 
 /* contact */
-.term{background:#030b08;border-radius:12px;border:1px solid rgba(125,255,176,.3);overflow:hidden;direction:ltr;text-align:left}
-.term-top{display:flex;gap:10px;align-items:center;padding:8px 14px;background:#0b1d16;font:500 13px "JetBrains Mono",monospace;color:var(--dim);flex-wrap:wrap}
-.term-top .tx,.term-top .rx{width:9px;height:9px;border-radius:50%;background:#173b2c}
-.term-top .tx.on{background:var(--sun);box-shadow:0 0 8px var(--sun)}
-.term-top .rx.on{background:var(--phos);box-shadow:0 0 8px var(--phos)}
-#out{height:280px;overflow-y:auto;padding:14px;font:14px/1.55 "JetBrains Mono",monospace;color:var(--phos);white-space:pre-wrap;word-break:break-word}
-#out .u{color:var(--silk)}#out .w{color:var(--copper2)}
-.term form{display:flex;border-top:1px solid rgba(125,255,176,.2)}
-.term form span{padding:12px 0 12px 14px;color:var(--copper2);font-family:"JetBrains Mono",monospace}
-#cmd{flex:1;background:none;border:0;color:var(--silk);font:16px "JetBrains Mono",monospace;padding:12px;outline:none}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chips button{min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid rgba(243,240,230,.3);background:transparent;font:500 14px "JetBrains Mono",monospace}
+
 .links{display:grid;gap:10px;margin-top:20px}
 .links div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(243,240,230,.15);padding-bottom:8px;flex-wrap:wrap}
 .links a{text-decoration:none;word-break:break-all}.links a:hover{text-decoration:underline}
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start}
+.contact{max-width:720px}
 
 /* footer */
 footer{position:relative;z-index:2;background:var(--deep);border-top:1px solid rgba(212,139,69,.35);padding:28px max(5vw,16px)}
-.ohm{display:flex;flex-wrap:wrap;gap:12px;align-items:end;max-width:1240px;margin:0 auto}
-.ohm h3{font-size:18px;width:100%}
-.ohm label{display:flex;flex-direction:column;gap:4px;font:500 13px "JetBrains Mono",monospace;color:var(--dim)}
-.ohm input{width:120px;font:16px "JetBrains Mono",monospace;padding:10px;border-radius:8px;border:1px solid rgba(243,240,230,.3);background:#041510;color:var(--silk);direction:ltr}
-.ohm .btn{background:var(--copper);color:#1a0d02;border:0}
-#ohmres{font-family:"JetBrains Mono",monospace;color:var(--phos);min-height:24px;width:100%}
-.copy{max-width:1240px;margin:22px auto 0;color:var(--dim);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+.copy{max-width:1240px;margin:0 auto;color:var(--dim);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 /* lit sections */
 .band .ref{transition:background .4s,color .4s}
 .band.lit .ref{background:var(--copper);color:#1a0d02}
 
-@media(max-width:860px){.hero,.ems,.cv,.contact{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}nav{display:none}}
+@media(max-width:860px){.hero,.ems,.cv{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}nav{display:none}}
 @media(max-width:600px){.band{padding-inline:max(5vw,30px) 16px}#trace{inset-inline-start:2px}.simctl{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
@@ -381,19 +365,11 @@ footer{position:relative;z-index:2;background:var(--deep);border-top:1px solid r
   <div class="contact">
    <div>
     <h2>Let's talk</h2>
-    <p class="lead">Connector J1 is open for communication. Type a command in the terminal, or use the details here.</p>
+    <p class="lead">Connector J1 is open for communication. Reach me by email or on LinkedIn.</p>
     <div class="links">
      <div><b>Email</b><a href="mailto:mcnivc@gmail.com">mcnivc@gmail.com</a></div>
      <div><b>LinkedIn</b><a href="https://www.linkedin.com/in/nivcoh" target="_blank" rel="noopener">linkedin.com/in/nivcoh</a></div>
     </div>
-   </div>
-   <div>
-    <div class="term">
-     <div class="term-top"><span>/dev/ttyUSB0 · 115200 baud</span><span class="tx" id="txl"></span>TX<span class="rx" id="rxl"></span>RX</div>
-     <div id="out" role="log" aria-live="polite"></div>
-     <form id="tform"><span>&gt;</span><input id="cmd" autocomplete="off" spellcheck="false" aria-label="Command" placeholder="help"></form>
-    </div>
-    <div class="chips" id="cchips"></div>
    </div>
   </div>
  </div>
@@ -401,14 +377,6 @@ footer{position:relative;z-index:2;background:var(--deep);border-top:1px solid r
 </main>
 
 <footer>
- <form class="ohm" id="ohm">
-  <h3>R0: Ohm's law calculator. Fill in two of the three.</h3>
-  <label for="ov">V (Volt)<input id="ov" inputmode="decimal"></label>
-  <label for="oi">I (Amp)<input id="oi" inputmode="decimal"></label>
-  <label for="or">R (Ohm)<input id="or" inputmode="decimal"></label>
-  <button class="btn" type="submit">Solve</button>
-  <div id="ohmres" aria-live="polite"></div>
- </form>
  <div class="copy"><span>© Niv Cohen</span><span class="mono">REV A · 2026</span></div>
 </footer>
 
@@ -878,54 +846,7 @@ function drawGrid(f, dt) {
   if (f.curt > 0.5) { gx.fillStyle = dim; gx.font = '500 12px Heebo, sans-serif'; gx.fillText('Unused solar: ' + f.curt.toFixed(1) + ' kW', W / 2, H - 12); }
 }
 
-/* ---------- terminal ---------- */
-const out = $('#out');
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-function print(text, cls) { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = text; out.appendChild(d); out.scrollTop = out.scrollHeight; }
-function blink(id) { const el = $(id); el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 180); }
-const cmds = {
-  help: () => ['Commands: about, projects, ems, skills, education, email, linkedin, ohm, clear'],
-  about: () => ['Niv Cohen, electrical engineer — hardware & PCB, power electronics, embedded systems. Looking for a first role in hardware and chips, Haifa to Tel Aviv.'],
-  projects: () => { location.hash = 'u1'; return ['Jumping to projects…']; },
-  ems: () => { location.hash = 'bt1'; return ['Jumping to the simulator…']; },
-  skills: () => { location.hash = 'r1'; return ['Jumping to skills…']; },
-  education: () => { location.hash = 'tp1'; return ['Jumping to education…']; },
-  cv: () => { location.hash = 'tp1'; return ['Jumping to education…']; },
-  email: () => ['mcnivc@gmail.com'],
-  linkedin: () => { open('https://www.linkedin.com/in/nivcoh', '_blank', 'noopener'); return ['Opening linkedin.com/in/nivcoh…']; },
-  ohm: () => ['V = I × R. The calculator is at the bottom of the page.'],
-  sudo: () => ['Permission denied. Try asking nicely.'],
-  clear: () => { out.textContent = ''; return null; }
-};
-function run(c) {
-  c = c.trim().toLowerCase(); if (!c) return;
-  blink('#txl'); print('> ' + c, 'u');
-  setTimeout(() => {
-    blink('#rxl');
-    const f = cmds[c];
-    if (!f) { print('Unknown command. Type help.', 'w'); return; }
-    const r = f(); if (r) print(r[0], '', r[1]);
-  }, reduce ? 0 : 160);
-}
-$('#tform').addEventListener('submit', e => { e.preventDefault(); run($('#cmd').value); $('#cmd').value = ''; });
-$('#cchips').innerHTML = ['help', 'about', 'projects', 'email', 'linkedin'].map(c => '<button type="button" data-c="' + c + '">' + c + '</button>').join('');
-$('#cchips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) run(b.dataset.c); });
-print('BOOT OK · UART @ 115200 baud');
-print('Type help to begin.', 'w');
-
 /* ---------- cv ---------- */
-
-/* ---------- ohm ---------- */
-$('#ohm').addEventListener('submit', e => {
-  e.preventDefault();
-  const n = id => { const v = $(id).value.trim(); return v === '' ? null : parseFloat(v); };
-  const V = n('#ov'), I = n('#oi'), R = n('#or'), res = $('#ohmres');
-  const fmt = x => Number.isFinite(x) ? +x.toPrecision(4) : '∞';
-  if (V !== null && I !== null && R === null) { $('#or').value = fmt(V / I); res.textContent = 'R = ' + fmt(V / I) + ' Ω · P = ' + fmt(V * I) + ' W'; }
-  else if (V !== null && R !== null && I === null) { $('#oi').value = fmt(V / R); res.textContent = 'I = ' + fmt(V / R) + ' A · P = ' + fmt(V * V / R) + ' W'; }
-  else if (I !== null && R !== null && V === null) { $('#ov').value = fmt(I * R); res.textContent = 'V = ' + fmt(I * R) + ' V · P = ' + fmt(I * I * R) + ' W'; }
-  else res.textContent = 'Fill in exactly two of the three.';
-});
 
 /* ---------- loop ---------- */
 let last = performance.now();
